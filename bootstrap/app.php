@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // TODO: Daftarkan alias middleware 'role' ke kelas \App\Http\Middleware\RoleMiddleware::class
+        // 1. Wajib Modul 5: percaya reverse proxy (Railway)
+        $middleware->trustProxies(at: '*');
+
+        // 2. Daftarkan alias middleware 'role'
+        $middleware->alias([
+            'role' => \App\Http\Middleware\RoleMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
